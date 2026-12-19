@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="BellaSkin Logo">
+  <!-- Outer terracotta circle -->
+  <circle cx="64" cy="64" r="60" fill="#B05739" />
+  <!-- Golden refill arrows ring -->
+  <path d="M 64 14 A 50 50 0 0 1 111 47" fill="none" stroke="#E0AC40" stroke-width="5.5" stroke-linecap="round" />
+  <polygon points="115,52 103,45 113,38" fill="#E0AC40" />
+  <path d="M 64 114 A 50 50 0 0 1 17 81" fill="none" stroke="#E0AC40" stroke-width="5.5" stroke-linecap="round" />
+  <polygon points="13,76 25,83 15,90" fill="#E0AC40" />
+  <path d="M 22 37 A 50 50 0 0 1 56 14.5" fill="none" stroke="#E0AC40" stroke-width="5.5" stroke-linecap="round" opacity="0.9" />
+  <path d="M 106 91 A 50 50 0 0 1 72 113.5" fill="none" stroke="#E0AC40" stroke-width="5.5" stroke-linecap="round" opacity="0.9" />
+  <!-- Cream jar lid -->
+  <rect x="40" y="37" width="48" height="12" rx="6" fill="#FAF4EA" />
+  <rect x="48" y="41" width="32" height="3.5" rx="1.75" fill="#B05739" opacity="0.25" />
+  <!-- Cream jar body -->
+  <rect x="36" y="52" width="56" height="40" rx="11" fill="#FAF4EA" />
+  <!-- Terracotta droplet inside jar -->
+  <path d="M 64 60 C 64 60 73 70.5 73 76.5 A 9 9 0 0 1 55 76.5 C 55 70.5 64 60 64 60 Z" fill="#B05739" />
+  <path d="M 60.5 74.5 A 4.5 4.5 0 0 0 64 81" fill="none" stroke="#FAF4EA" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+</svg>
