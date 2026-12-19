@@ -39,7 +39,10 @@ export function DeliveryMap({ coords, onCoordsChange, onAddressResolved }: Deliv
           address?: Record<string, string>;
         };
         const a = data.address ?? {};
-        const street = a.road ? (a.house_number ? `${a.road} #${a.house_number}` : a.road) : '';
+        const cleanNum = a.house_number
+          ? a.house_number.replace(/^[#\s,]+|[,.\s]+$/g, '')
+          : '';
+        const street = a.road ? (cleanNum ? `${a.road} #${cleanNum}` : a.road) : '';
         const zone = a.neighbourhood || a.suburb || a.quarter || '';
         const city = a.city || a.town || a.village || '';
         const parts = [street, zone, city].filter(Boolean);
@@ -155,7 +158,7 @@ export function DeliveryMap({ coords, onCoordsChange, onAddressResolved }: Deliv
             Ubicación marcada: <strong>{locationLabel}</strong>
           </div>
         </div>
-        <div className="d-flex gap-2">
+        <div className="d-flex gap-2 delivery-map-actions">
           <button
             type="button"
             disabled={locating}

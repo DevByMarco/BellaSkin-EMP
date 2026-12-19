@@ -80,7 +80,7 @@ export function HomePage() {
                 <strong>vitamina D</strong>.
               </p>
 
-              <div className="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <div className="d-flex flex-wrap gap-3 align-items-center mb-3 hero-cta-group">
                 <Link to="/productos" className="btn btn-terracotta btn-lg">
                   <i className="bi bi-bag-plus me-2" />
                   Descubrir Productos

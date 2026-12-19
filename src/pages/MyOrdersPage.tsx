@@ -184,7 +184,7 @@ export function MyOrdersPage() {
                                   Cantidad: {item.quantity} × {formatMoney(item.unit_price)}
                                 </div>
                               </div>
-                              <span className="fw-bold small text-terracotta">
+                              <span className="fw-bold small text-terracotta text-nowrap flex-shrink-0">
                                 {formatMoney(item.line_total)}
                               </span>
                             </div>
@@ -222,7 +222,7 @@ export function MyOrdersPage() {
                         </div>
 
                         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                          <div className="d-flex flex-wrap gap-2">
+                          <div className="d-flex flex-wrap gap-2 order-actions-bar">
                             <button
                               type="button"
                               className="btn btn-sm btn-outline-terracotta"

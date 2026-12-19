@@ -671,14 +671,14 @@ export function CartCheckoutPage() {
                   </div>
                 </div>
 
-                <div className="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+                <div className="d-flex justify-content-between align-items-center gap-2 pt-3 mt-3 border-top checkout-step-footer">
                   <button
                     type="button"
                     className="btn btn-outline-secondary rounded-pill"
                     onClick={() => goToStep(1)}
                   >
                     <i className="bi bi-arrow-left me-1" />
-                    Volver al carrito
+                    Volver
                   </button>
                   <button
                     type="button"
@@ -907,14 +907,14 @@ export function CartCheckoutPage() {
                   </div>
                 )}
 
-                <div className="d-flex justify-content-between align-items-center pt-3 border-top">
+                <div className="d-flex justify-content-between align-items-center gap-2 pt-3 border-top checkout-step-footer">
                   <button
                     type="button"
                     className="btn btn-outline-secondary rounded-pill"
                     onClick={() => goToStep(2)}
                   >
                     <i className="bi bi-arrow-left me-1" />
-                    Volver al envío
+                    Volver
                   </button>
                   <button
                     type="button"
@@ -923,7 +923,7 @@ export function CartCheckoutPage() {
                     onClick={() => void handleConfirmOrder()}
                   >
                     <i className="bi bi-bag-check-fill me-2" />
-                    {createOrder.isPending ? 'Procesando...' : 'Confirmar y pagar ahora'}
+                    {createOrder.isPending ? 'Procesando...' : 'Confirmar y pagar'}
                   </button>
                 </div>
               </div>
