@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { escapeHtml } from '@/lib/formatters';
-import { useToastStore } from '@/stores/useToastStore';
 
 interface DeliveryMapProps {
   coords: { lat: number; lng: number };
@@ -21,10 +20,8 @@ export function DeliveryMap({ coords, onCoordsChange, onAddressResolved }: Deliv
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markerRef = useRef<L.Marker | null>(null);
-  const showToast = useToastStore((s) => s.showToast);
 
   const [locationLabel, setLocationLabel] = useState('Cargando mapa...');
-  const [locating, setLocating] = useState(false);
 
   const reverseGeocode = useCallback(
     async (lat: number, lng: number, shouldFillInput: boolean) => {
@@ -46,7 +43,8 @@ export function DeliveryMap({ coords, onCoordsChange, onAddressResolved }: Deliv
         const zone = a.neighbourhood || a.suburb || a.quarter || '';
         const city = a.city || a.town || a.village || '';
         const parts = [street, zone, city].filter(Boolean);
-        const readable = parts.length > 0 ? parts.join(', ') : data.display_name || 'Punto marcado en el mapa';
+        const readable =
+          parts.length > 0 ? parts.join(', ') : data.display_name || 'Punto marcado en el mapa';
 
         setLocationLabel(readable);
         markerRef.current
@@ -108,7 +106,7 @@ export function DeliveryMap({ coords, onCoordsChange, onAddressResolved }: Deliv
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sincronizar cuando cambian las coordenadas desde el selector de departamento o GPS
+  // Sincronizar cuando cambia el departamento seleccionado
   useEffect(() => {
     if (!mapRef.current || !markerRef.current) return;
     const current = markerRef.current.getLatLng();
@@ -121,62 +119,15 @@ export function DeliveryMap({ coords, onCoordsChange, onAddressResolved }: Deliv
     }
   }, [coords]);
 
-  const handleUseGps = () => {
-    if (!navigator.geolocation) {
-      showToast('Tu navegador no soporta geolocalización GPS.');
-      return;
-    }
-    setLocating(true);
-    showToast('Obteniendo tu ubicación GPS...');
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const next = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        onCoordsChange(next);
-        void reverseGeocode(next.lat, next.lng, true);
-        setLocating(false);
-        showToast('Ubicación exacta marcada en el mapa.');
-      },
-      () => {
-        setLocating(false);
-        showToast('No se pudo obtener el GPS. Marca el punto manualmente en el mapa.');
-      },
-      { enableHighAccuracy: true, timeout: 8000 }
-    );
-  };
-
-  const mapsUrl = `https://www.google.com/maps?q=${coords.lat.toFixed(6)},${coords.lng.toFixed(6)}`;
-
   return (
     <div className="delivery-map-card">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-        <div>
-          <div className="fw-bold small">
-            <i className="bi bi-pin-map-fill text-terracotta me-1" />
-            Marca tu punto exacto en el mapa
-          </div>
-          <div className="small text-cocoa">
-            Ubicación marcada: <strong>{locationLabel}</strong>
-          </div>
+      <div className="mb-2">
+        <div className="fw-bold small">
+          <i className="bi bi-pin-map-fill text-terracotta me-1" />
+          Marca tu punto exacto en el mapa (toca o arrastra el pin)
         </div>
-        <div className="d-flex gap-2 delivery-map-actions">
-          <button
-            type="button"
-            disabled={locating}
-            onClick={handleUseGps}
-            className="btn btn-sm btn-outline-terracotta"
-          >
-            <i className="bi bi-crosshair me-1" />
-            {locating ? 'Ubicando...' : 'Usar mi ubicación GPS'}
-          </button>
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-sm btn-outline-secondary rounded-pill"
-          >
-            <i className="bi bi-box-arrow-up-right me-1" />
-            Google Maps
-          </a>
+        <div className="small text-cocoa">
+          Ubicación marcada: <strong>{locationLabel}</strong>
         </div>
       </div>
       <div ref={containerRef} className="delivery-map-canvas" />

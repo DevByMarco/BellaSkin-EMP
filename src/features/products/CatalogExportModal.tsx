@@ -180,20 +180,12 @@ export function CatalogExportModal({
         />
       </div>
 
-      <div className="px-4 py-3 bg-cream-soft border-top d-flex flex-wrap justify-content-between gap-2">
-        <div className="d-flex flex-wrap gap-2">
+      <div className="px-4 py-3 bg-cream-soft border-top d-flex flex-wrap justify-content-between gap-2 catalog-export-footer">
+        <div className="d-flex flex-wrap gap-2 catalog-export-actions">
           <button type="button" className="btn btn-terracotta" onClick={handleExportPdf}>
             <i className="bi bi-filetype-pdf me-2" />
-            Guardar PDF / Imprimir (con fotos)
-          </button>
-          <button
-            type="button"
-            className="btn btn-outline-terracotta"
-            disabled={exportingHtml}
-            onClick={() => void handleExportHtml()}
-          >
-            <i className="bi bi-filetype-html me-2" />
-            {exportingHtml ? 'Generando...' : 'Descargar Catálogo (.html)'}
+            <span className="d-none d-lg-inline">Guardar PDF / Imprimir (con fotos)</span>
+            <span className="d-lg-none">Guardar PDF</span>
           </button>
           <button
             type="button"
@@ -202,12 +194,29 @@ export function CatalogExportModal({
             onClick={() => void handleExportExcel()}
           >
             <i className="bi bi-file-earmark-excel me-2" />
-            {exportingExcel ? 'Generando Excel...' : 'Descargar Excel (.xlsx)'}
+            <span className="d-none d-lg-inline">
+              {exportingExcel ? 'Generando Excel...' : 'Descargar Excel (.xlsx)'}
+            </span>
+            <span className="d-lg-none">
+              {exportingExcel ? 'Generando...' : 'Excel (.xlsx)'}
+            </span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline-terracotta"
+            disabled={exportingHtml}
+            onClick={() => void handleExportHtml()}
+          >
+            <i className="bi bi-filetype-html me-2" />
+            <span className="d-none d-lg-inline">
+              {exportingHtml ? 'Generando...' : 'Descargar Catálogo (.html)'}
+            </span>
+            <span className="d-lg-none">{exportingHtml ? 'Generando...' : 'HTML'}</span>
           </button>
         </div>
         <button
           type="button"
-          className="btn btn-outline-secondary rounded-pill px-4"
+          className="btn btn-outline-secondary rounded-pill px-4 catalog-export-close"
           onClick={onClose}
         >
           Cerrar
