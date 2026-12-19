@@ -72,7 +72,7 @@ export function AboutPage() {
               ))}
             </div>
 
-            <div className="d-flex flex-wrap gap-3">
+            <div className="d-flex flex-wrap gap-3 mobile-cta-group">
               <Link to="/productos" className="btn btn-terracotta">
                 Explorar Productos
               </Link>

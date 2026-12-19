@@ -297,7 +297,7 @@ export function HomePage() {
               Explora nuestro catálogo completo de cremas, cápsulas recargables y sérums o arma tu
               pedido por pasos.
             </p>
-            <div className="d-flex flex-wrap justify-content-center gap-3">
+            <div className="d-flex flex-wrap justify-content-center gap-3 mobile-cta-group">
               <Link to="/productos" className="btn btn-terracotta btn-lg">
                 <i className="bi bi-grid-fill me-2" />
                 Ir a Productos

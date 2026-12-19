@@ -22,7 +22,6 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
   const { data: myOrders = [] } = useMyOrders(user?.id);
   const navigate = useNavigate();
 
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -106,7 +105,6 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
           <Link
             className="navbar-brand d-flex align-items-center gap-2 text-decoration-none"
             to="/"
-            onClick={() => setMobileOpen(false)}
           >
             <img src="/favicon.svg" alt="BellaSkin Logo" width={40} height={40} />
             <span className="brand-wordmark">
@@ -115,24 +113,43 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
             </span>
           </Link>
 
-          <button
-            className="navbar-toggler border-0 shadow-none"
-            type="button"
-            aria-expanded={mobileOpen}
-            aria-label="Abrir menú de navegación"
-            onClick={() => setMobileOpen((o) => !o)}
-          >
-            <span className="navbar-toggler-icon" />
-          </button>
+          {/* Acciones compactas en barra superior móvil (< lg): sin menú hamburguesa */}
+          <div className="d-flex d-lg-none align-items-center gap-2 ms-auto">
+            {user ? (
+              <>
+                <NotificationBell audience="cliente" />
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    className="btn btn-sm admin-nav-pill py-1 px-2"
+                    style={{ fontSize: '0.74rem' }}
+                  >
+                    <i className="bi bi-speedometer2 me-1" />
+                    Admin
+                  </Link>
+                )}
+              </>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-terracotta py-1 px-3"
+                style={{ fontSize: '0.8rem' }}
+                onClick={() => openAuthModal({ forCheckout: false })}
+              >
+                <i className="bi bi-person-circle me-1" />
+                Entrar
+              </button>
+            )}
+          </div>
 
-          <div className={`collapse navbar-collapse ${mobileOpen ? 'show' : ''}`}>
-            <ul className="navbar-nav mx-lg-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+          {/* Navegación completa de escritorio (>= lg): intacta */}
+          <div className="d-none d-lg-flex align-items-center flex-grow-1">
+            <ul className="navbar-nav mx-lg-auto align-items-lg-center gap-lg-1">
               <li className="nav-item">
                 <NavLink
                   to="/"
                   end
                   className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                  onClick={() => setMobileOpen(false)}
                 >
                   Inicio
                 </NavLink>
@@ -141,7 +158,6 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
                 <NavLink
                   to="/productos"
                   className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                  onClick={() => setMobileOpen(false)}
                 >
                   Productos
                 </NavLink>
@@ -150,7 +166,6 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
                 <NavLink
                   to="/nosotros"
                   className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                  onClick={() => setMobileOpen(false)}
                 >
                   Sobre Nosotros
                 </NavLink>
@@ -159,7 +174,6 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
                 <NavLink
                   to="/contacto"
                   className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                  onClick={() => setMobileOpen(false)}
                 >
                   Contacto
                 </NavLink>
@@ -169,7 +183,6 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
                   <NavLink
                     to="/mis-pedidos"
                     className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                    onClick={() => setMobileOpen(false)}
                   >
                     Mis pedidos
                   </NavLink>
@@ -177,21 +190,16 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
               )}
               {isAdmin && (
                 <li className="nav-item ms-lg-1">
-                  <Link
-                    to="/admin"
-                    className="nav-link admin-nav-pill"
-                    onClick={() => setMobileOpen(false)}
-                  >
+                  <Link to="/admin" className="nav-link admin-nav-pill">
                     <i className="bi bi-speedometer2 me-1" />
                     Panel Admin
                   </Link>
                 </li>
               )}
-              <li className="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <li className="nav-item ms-lg-2">
                 <NavLink
                   to="/carrito"
                   className={({ isActive }) => `nav-link cart-nav-pill ${isActive ? 'active' : ''}`}
-                  onClick={() => setMobileOpen(false)}
                   aria-label="Ir al carrito"
                 >
                   <i className="bi bi-bag-heart-fill" />
@@ -206,7 +214,7 @@ export function Navbar({ onOpenEditProfile }: NavbarProps) {
               </li>
             </ul>
 
-            <div className="nav-account-corner d-flex align-items-center ms-lg-auto mt-3 mt-lg-0">
+            <div className="nav-account-corner d-flex align-items-center ms-lg-auto">
               {!user ? (
                 <div className="d-flex flex-wrap align-items-center gap-2">
                   <div className="theme-switcher" role="group" aria-label="Selector de tema">

@@ -98,14 +98,16 @@ export function JarScrollytelling() {
       const split = clamp(splitIn - splitOut * 0.85, 0, 1);
       const refill = easeInOutCubic(rangeProgress(p, 0.72, 0.96));
 
+      const isMobile = window.innerWidth < 992;
       const stageScale = 0.88 + intro * 0.14 - refill * 0.04;
       if (jarStageRef.current) {
-        const mobileScale = window.innerWidth < 992 ? 0.82 : 1;
+        const mobileScale = isMobile ? 0.68 : 1;
         jarStageRef.current.style.transform = `scale(${(stageScale * mobileScale).toFixed(3)})`;
       }
 
       if (jarLidRef.current) {
-        const lidY = -open * 100 - refill * 14;
+        const lidLift = isMobile ? 74 : 100;
+        const lidY = -open * lidLift - refill * (isMobile ? 10 : 14);
         const lidRot = -open * 8;
         jarLidRef.current.style.transform = `translate3d(0, ${lidY.toFixed(1)}px, 0) rotate(${lidRot.toFixed(2)}deg)`;
         jarLidRef.current.style.opacity = (1 - refill * 0.35).toFixed(3);

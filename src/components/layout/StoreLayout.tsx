@@ -6,6 +6,7 @@ import { BellaBotWidget } from '@/components/chatbot/BellaBotWidget';
 import { ScrollProgressAndBackdrop } from '@/components/common/ScrollProgressAndBackdrop';
 import { Snowfall } from '@/components/common/Snowfall';
 import { Footer } from '@/components/layout/Footer';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Navbar } from '@/components/layout/Navbar';
 
 export function StoreLayout() {
@@ -20,6 +21,7 @@ export function StoreLayout() {
         <Outlet />
       </main>
       <Footer />
+      <MobileBottomNav onOpenEditProfile={() => setEditProfileOpen(true)} />
       <BellaBotWidget />
       <AuthModal />
       <EditProfileModal open={editProfileOpen} onClose={() => setEditProfileOpen(false)} />

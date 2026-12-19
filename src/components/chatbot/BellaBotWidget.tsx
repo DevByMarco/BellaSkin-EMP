@@ -258,7 +258,7 @@ export function BellaBotWidget() {
           aria-label="Abrir asistente BellaBot"
         >
           <i className="bi bi-chat-dots-fill fs-5" />
-          <span>¿Dudas? Chatea con BellaBot</span>
+          <span className="d-none d-lg-inline">¿Dudas? Chatea con BellaBot</span>
         </button>
       )}
     </div>
