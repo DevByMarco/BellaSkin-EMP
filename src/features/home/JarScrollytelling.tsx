@@ -20,7 +20,7 @@ const CHAPTERS = [
   {
     eyebrow: '03 · Fórmulas + Activos',
     title: 'Cara ligera. Pómulos nutridos. Cero resequedad.',
-    body: 'Cámara 1 (Cara) hidrata sin pesadez; Cámara 2 (Pómulos) crea un escudo nutritivo donde la piel más se reseca, uniendo Colágeno, Aceite de Coco y Vitamina D.',
+    body: 'Cámara 1 (Cara) hidrata sin pesadez; Cámara 2 (Pómulos) crea un escudo nutritivo donde la piel más se reseca, uniendo Aceite de Jojoba, Aceite de Coco, Manteca de Karité Refinada y Vitamina E.',
     dotLabel: '3. 2 Fórmulas',
   },
   {
@@ -42,9 +42,10 @@ export function JarScrollytelling() {
   const jarRingRef = useRef<HTMLDivElement>(null);
   const jarLidRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
-  const orbCollagenRef = useRef<HTMLDivElement>(null);
+  const orbJojobaRef = useRef<HTMLDivElement>(null);
   const orbCoconutRef = useRef<HTMLDivElement>(null);
-  const orbVitDRef = useRef<HTMLDivElement>(null);
+  const orbSheaRef = useRef<HTMLDivElement>(null);
+  const orbVitERef = useRef<HTMLDivElement>(null);
   const calloutLeftRef = useRef<HTMLDivElement>(null);
   const calloutRightRef = useRef<HTMLDivElement>(null);
   const calloutRefillRef = useRef<HTMLDivElement>(null);
@@ -146,17 +147,21 @@ export function JarScrollytelling() {
       const orbY = (1 - orbVis) * 14;
       const orbScale = (0.85 + orbVis * 0.15).toFixed(3);
 
-      if (orbCollagenRef.current) {
-        orbCollagenRef.current.style.opacity = orbVis.toFixed(3);
-        orbCollagenRef.current.style.transform = `translate3d(0, ${orbY.toFixed(1)}px, 0) scale(${orbScale})`;
+      if (orbJojobaRef.current) {
+        orbJojobaRef.current.style.opacity = orbVis.toFixed(3);
+        orbJojobaRef.current.style.transform = `translate3d(0, ${orbY.toFixed(1)}px, 0) scale(${orbScale})`;
       }
       if (orbCoconutRef.current) {
         orbCoconutRef.current.style.opacity = orbVis.toFixed(3);
-        orbCoconutRef.current.style.transform = `translate3d(0, ${(orbY - orbVis * 6).toFixed(1)}px, 0) scale(${orbScale})`;
+        orbCoconutRef.current.style.transform = `translate3d(0, ${(orbY - orbVis * 5).toFixed(1)}px, 0) scale(${orbScale})`;
       }
-      if (orbVitDRef.current) {
-        orbVitDRef.current.style.opacity = orbVis.toFixed(3);
-        orbVitDRef.current.style.transform = `translate3d(0, ${orbY.toFixed(1)}px, 0) scale(${orbScale})`;
+      if (orbSheaRef.current) {
+        orbSheaRef.current.style.opacity = orbVis.toFixed(3);
+        orbSheaRef.current.style.transform = `translate3d(0, ${(orbY - orbVis * 5).toFixed(1)}px, 0) scale(${orbScale})`;
+      }
+      if (orbVitERef.current) {
+        orbVitERef.current.style.opacity = orbVis.toFixed(3);
+        orbVitERef.current.style.transform = `translate3d(0, ${orbY.toFixed(1)}px, 0) scale(${orbScale})`;
       }
 
       calloutLeftRef.current?.classList.toggle('is-visible', split > 0.35);
@@ -227,17 +232,21 @@ export function JarScrollytelling() {
             <div className="col-lg-6 d-flex justify-content-center">
               <div ref={jarStageRef} className="jar-stage">
                 <div className="jar-orbs" aria-hidden="true">
-                  <div ref={orbCollagenRef} className="jar-orb">
-                    <i className="bi bi-stars text-warning" />
-                    <span>Colágeno</span>
+                  <div ref={orbJojobaRef} className="jar-orb">
+                    <i className="bi bi-droplet-half text-warning" />
+                    <span>Jojoba</span>
                   </div>
                   <div ref={orbCoconutRef} className="jar-orb">
                     <i className="bi bi-droplet-fill text-info" />
-                    <span>Aceite de Coco</span>
+                    <span>Coco</span>
                   </div>
-                  <div ref={orbVitDRef} className="jar-orb">
+                  <div ref={orbSheaRef} className="jar-orb">
+                    <i className="bi bi-stars text-warning" />
+                    <span>Karité</span>
+                  </div>
+                  <div ref={orbVitERef} className="jar-orb">
                     <i className="bi bi-sun-fill text-warning" />
-                    <span>Vitamina D</span>
+                    <span>Vitamina E</span>
                   </div>
                 </div>
 
@@ -513,17 +522,21 @@ export function JarScrollytelling() {
                       )}
                       {idx === 2 && (
                         <div className="row g-2 small text-white-50">
-                          <div className="col-4">
-                            <i className="bi bi-stars text-warning me-1" />
-                            Colágeno
+                          <div className="col-6 col-sm-3">
+                            <i className="bi bi-droplet-half text-warning me-1" />
+                            Jojoba
                           </div>
-                          <div className="col-4">
+                          <div className="col-6 col-sm-3">
                             <i className="bi bi-droplet-fill text-warning me-1" />
                             Coco
                           </div>
-                          <div className="col-4">
+                          <div className="col-6 col-sm-3">
+                            <i className="bi bi-stars text-warning me-1" />
+                            Karité
+                          </div>
+                          <div className="col-6 col-sm-3">
                             <i className="bi bi-sun-fill text-warning me-1" />
-                            Vitamina D
+                            Vitamina E
                           </div>
                         </div>
                       )}

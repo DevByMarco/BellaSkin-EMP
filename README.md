@@ -1,6 +1,6 @@
 # BellaSkin — Una crema. Dos cuidados. Cero envases de más.
 
-Tienda web oficial de **BellaSkin**, una marca enfocada en el cuidado facial anti-resequedad con fórmulas duales 2 en 1 (rostro y pómulos) enriquecidas con **colágeno**, **aceite de coco** y **vitamina D** en envases recargables.
+Tienda web oficial de **BellaSkin**, una marca enfocada en el cuidado facial anti-resequedad con fórmulas duales 2 en 1 (rostro y pómulos) enriquecidas con **aceite de jojoba**, **aceite de coco**, **manteca de karité refinada** y **vitamina E** en envases recargables.
 
 ---
 

@@ -14,7 +14,7 @@ values
     24.00,
     25,
     '/assets/images/prod-duo-estrella.png',
-    array['Colágeno', 'Aceite de Coco', 'Vitamina D', 'Recargable'],
+    array['Aceite de Jojoba', 'Aceite de Coco', 'Manteca de Karité', 'Vitamina E', 'Recargable'],
     'Nuestro envase dual insignia con dos fórmulas complementarias: hidratación ligera para todo el rostro y nutrición intensa para pómulos.',
     array[
       'Cámara 1 (Cara): emulsión fluida de rápida absorción contra la tirantez diaria.',
@@ -30,12 +30,12 @@ values
     16.50,
     40,
     '/assets/images/prod-recarga-pod.png',
-    array['Eco-Pod', 'Colágeno', 'Vitamina D'],
+    array['Eco-Pod', 'Aceite de Jojoba', 'Karité', 'Vitamina E'],
     'Repuesto interior con las dos fórmulas originales BellaSkin. Conserva tu envase principal y ahorra hasta un 30% en cada compra.',
     array[
       'Reduce el uso de plástico en más de un 75% frente a un tarro convencional.',
       'Encaje hermético en segundos dentro de tu envase BellaSkin 2 en 1.',
-      'Fórmula fresca con aceite de coco virgen, colágeno y vitamina D.'
+      'Fórmula fresca con aceite de jojoba, aceite de coco, manteca de karité refinada y vitamina E.'
     ]
   ),
   (
@@ -56,13 +56,13 @@ values
   ),
   (
     'serum-vitamina-d',
-    'Sérum Potenciador Vitamina D + Colágeno',
+    'Sérum Potenciador Vitamina E + Aceite de Jojoba',
     'complementos',
     'Alta Absorción',
     19.50,
     14,
     '/assets/images/prod-serum-vitd.png',
-    array['Vitamina D', 'Colágeno', 'Pre-Crema'],
+    array['Vitamina E', 'Aceite de Jojoba', 'Pre-Crema'],
     'Gotas iluminadoras de uso diario antes de tu crema BellaSkin 2 en 1 para multiplicar la retención de agua hasta por 24 horas.',
     array[
       'Aporta suavidad inmediata a pieles apagadas por deshidratación.',
@@ -95,7 +95,7 @@ values
     10,
     '/assets/images/prod-kit-ritual.png',
     array['2 en 1 + Sérum + Refill', 'Envío Gratis'],
-    'Incluye la Crema Dual 2 en 1, una Cápsula Recargable adicional y el Sérum Vitamina D + Colágeno. Todo lo que tu piel seca necesita.',
+    'Incluye la Crema Dual 2 en 1, una Cápsula Recargable adicional y el Sérum Vitamina E + Aceite de Jojoba. Todo lo que tu piel seca necesita.',
     array[
       'Hasta 4 meses de cuidado continuo para rostro y pómulos.',
       'Califica automáticamente para envío gratuito.',

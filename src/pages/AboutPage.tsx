@@ -24,7 +24,8 @@ export function AboutPage() {
               resequedad facial terminaban comprando tres o cuatro frascos distintos para el rostro
               y los pómulos, acumulando plástico innecesario. Diseñamos una solución honesta y
               práctica: <strong>una crema con dos fórmulas en un mismo envase recargable</strong>,
-              elaborada localmente con colágeno, aceite de coco y vitamina D.
+              elaborada localmente con aceite de jojoba, aceite de coco, manteca de karité refinada
+              y vitamina E.
             </p>
 
             <div className="row g-3 mb-4">
@@ -36,8 +37,8 @@ export function AboutPage() {
                   </h2>
                   <p className="small text-cocoa mb-0">
                     Brindar hidratación facial efectiva contra la resequedad mediante fórmulas
-                    duales de colágeno, aceite de coco y vitamina D, reduciendo residuos plásticos
-                    con envases recargables accesibles.
+                    duales de aceite de jojoba, aceite de coco, manteca de karité refinada y
+                    vitamina E, reduciendo residuos plásticos con envases recargables accesibles.
                   </p>
                 </div>
               </div>

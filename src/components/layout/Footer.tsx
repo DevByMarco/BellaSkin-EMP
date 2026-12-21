@@ -16,8 +16,9 @@ export function Footer() {
               </span>
             </div>
             <p className="small text-white-50 mb-3">
-              Una crema. Dos cuidados. Cero envases de más. Fórmulas con colágeno, aceite de coco y
-              vitamina D para proteger tu rostro y pómulos de la resequedad.
+              Una crema. Dos cuidados. Cero envases de más. Fórmulas con aceite de jojoba, aceite
+              de coco, manteca de karité refinada y vitamina E para proteger tu rostro y pómulos de
+              la resequedad.
             </p>
             <p className="small text-warning mb-0">
               <i className="bi bi-info-circle me-1" />

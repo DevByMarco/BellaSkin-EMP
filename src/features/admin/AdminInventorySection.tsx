@@ -217,7 +217,7 @@ export function AdminInventorySection({ products }: AdminInventorySectionProps) 
                 <input
                   type="text"
                   className="form-control form-control-sm"
-                  placeholder="Colágeno, Aceite de Coco, Vitamina D"
+                  placeholder="Aceite de Jojoba, Aceite de Coco, Manteca de Karité, Vitamina E"
                   value={tags}
                   onChange={(e) => setTags(e.target.value)}
                 />

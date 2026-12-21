@@ -1145,8 +1145,8 @@ export function CartCheckoutPage() {
                     <i className="bi bi-shield-check text-terracotta me-1" />
                     Compra Protegida BellaSkin
                   </div>
-                  Envase sellado de fábrica, fórmulas frescas con colágeno, coco y vitamina D y
-                  soporte por WhatsApp.
+                  Envase sellado de fábrica, fórmulas frescas con aceite de jojoba, coco, manteca
+                  de karité y vitamina E, y soporte por WhatsApp.
                 </div>
               </div>
             </div>

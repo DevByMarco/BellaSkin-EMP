@@ -13,9 +13,9 @@ const HERO_SLIDES = [
   },
   {
     image: '/assets/images/hero-ingredients.png',
-    alt: 'Ingredientes activos BellaSkin: colágeno, aceite de coco y vitamina D',
-    badge: 'Trío Activo',
-    title: 'Colágeno, Aceite de Coco y Vitamina D',
+    alt: 'Ingredientes activos BellaSkin: aceite de jojoba, aceite de coco, manteca de karité refinada y vitamina E',
+    badge: '4 Activos Clave',
+    title: 'Jojoba, Coco, Karité y Vitamina E',
     desc: 'Nutrición profunda que restaura la barrera cutánea contra la resequedad.',
   },
   {
@@ -76,8 +76,8 @@ export function HomePage() {
                 Despídete de la tirantez y la resequedad. <strong>BellaSkin</strong> reúne en un
                 mismo envase recargable <strong>dos fórmulas especializadas</strong> —una ligera
                 para todo el rostro (cara) y otra de nutrición intensiva para los pómulos—
-                potenciadas con <strong>colágeno</strong>, <strong>aceite de coco</strong> y{' '}
-                <strong>vitamina D</strong>.
+                potenciadas con <strong>aceite de jojoba</strong>, <strong>aceite de coco</strong>,{' '}
+                <strong>manteca de karité refinada</strong> y <strong>vitamina E</strong>.
               </p>
 
               <div className="d-flex flex-wrap gap-3 align-items-center mb-3 hero-cta-group">
@@ -253,39 +253,51 @@ export function HomePage() {
           </div>
 
           <div className="row g-4 mb-5">
-            <div className="col-md-4">
+            <div className="col-sm-6 col-lg-3">
               <div className="bella-card p-4 text-center h-100">
                 <div className="ingredient-icon-circle mx-auto mb-3">
-                  <i className="bi bi-stars" />
+                  <i className="bi bi-droplet-half" />
                 </div>
-                <h3 className="h5 mb-2">Colágeno Hidrolizado</h3>
+                <h3 className="h5 mb-2">Aceite de Jojoba</h3>
                 <p className="small text-cocoa mb-0">
-                  Mejora la elasticidad y firmeza visible de la piel, ayudando a retener agua en la
-                  superficie facial.
+                  Equilibra la hidratación facial con una textura ligera y sedosa similar a los
+                  lípidos naturales de la piel, sin obstruir poros.
                 </p>
               </div>
             </div>
-            <div className="col-md-4">
+            <div className="col-sm-6 col-lg-3">
               <div className="bella-card p-4 text-center h-100">
                 <div className="ingredient-icon-circle mx-auto mb-3">
                   <i className="bi bi-droplet-fill" />
                 </div>
-                <h3 className="h5 mb-2">Aceite de Coco Virgen</h3>
+                <h3 className="h5 mb-2">Aceite de Coco</h3>
                 <p className="small text-cocoa mb-0">
-                  Rico en ácidos grasos emolientes que suavizan asperezas al instante y sellan la
-                  hidratación.
+                  Rico en ácidos grasos emolientes que suavizan asperezas al instante y ayudan a
+                  sellar la hidratación diaria.
                 </p>
               </div>
             </div>
-            <div className="col-md-4">
+            <div className="col-sm-6 col-lg-3">
+              <div className="bella-card p-4 text-center h-100">
+                <div className="ingredient-icon-circle mx-auto mb-3">
+                  <i className="bi bi-stars" />
+                </div>
+                <h3 className="h5 mb-2">Manteca de Karité Refinada</h3>
+                <p className="small text-cocoa mb-0">
+                  Nutrición profunda y aterciopelada que calma la tirantez y protege las zonas más
+                  secas como los pómulos.
+                </p>
+              </div>
+            </div>
+            <div className="col-sm-6 col-lg-3">
               <div className="bella-card p-4 text-center h-100">
                 <div className="ingredient-icon-circle mx-auto mb-3">
                   <i className="bi bi-sun-fill" />
                 </div>
-                <h3 className="h5 mb-2">Vitamina D</h3>
+                <h3 className="h5 mb-2">Vitamina E</h3>
                 <p className="small text-cocoa mb-0">
-                  Favorece la reparación de la barrera cutánea y aporta vitalidad a las pieles
-                  apagadas o resecas.
+                  Antioxidante esencial que favorece la reparación de la barrera cutánea y devuelve
+                  vitalidad a las pieles resecas.
                 </p>
               </div>
             </div>

@@ -87,7 +87,7 @@ export function ProductsPage() {
             <input
               type="search"
               className="form-control border-start-0"
-              placeholder="Buscar por nombre o ingrediente (colágeno, coco, vitamina D)..."
+              placeholder="Buscar por nombre o ingrediente (jojoba, coco, karité, vitamina E)..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />

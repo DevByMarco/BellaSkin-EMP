@@ -740,7 +740,7 @@ values
     24.00,
     25,
     '/assets/images/prod-duo-estrella.png',
-    array['ColÃ¡geno', 'Aceite de Coco', 'Vitamina D', 'Recargable'],
+    array['Aceite de Jojoba', 'Aceite de Coco', 'Manteca de KaritÃ©', 'Vitamina E', 'Recargable'],
     'Nuestro envase dual insignia con dos fÃ³rmulas complementarias: hidrataciÃ³n ligera para todo el rostro y nutriciÃ³n intensa para pÃ³mulos.',
     array[
       'CÃ¡mara 1 (Cara): emulsiÃ³n fluida de rÃ¡pida absorciÃ³n contra la tirantez diaria.',
@@ -756,12 +756,12 @@ values
     16.50,
     40,
     '/assets/images/prod-recarga-pod.png',
-    array['Eco-Pod', 'ColÃ¡geno', 'Vitamina D'],
+    array['Eco-Pod', 'Aceite de Jojoba', 'KaritÃ©', 'Vitamina E'],
     'Repuesto interior con las dos fÃ³rmulas originales BellaSkin. Conserva tu envase principal y ahorra hasta un 30% en cada compra.',
     array[
       'Reduce el uso de plÃ¡stico en mÃ¡s de un 75% frente a un tarro convencional.',
       'Encaje hermÃ©tico en segundos dentro de tu envase BellaSkin 2 en 1.',
-      'FÃ³rmula fresca con aceite de coco virgen, colÃ¡geno y vitamina D.'
+      'FÃ³rmula fresca con aceite de jojoba, aceite de coco, manteca de karitÃ© refinada y vitamina E.'
     ]
   ),
   (
@@ -782,13 +782,13 @@ values
   ),
   (
     'serum-vitamina-d',
-    'SÃ©rum Potenciador Vitamina D + ColÃ¡geno',
+    'SÃ©rum Potenciador Vitamina E + Aceite de Jojoba',
     'complementos',
     'Alta AbsorciÃ³n',
     19.50,
     14,
     '/assets/images/prod-serum-vitd.png',
-    array['Vitamina D', 'ColÃ¡geno', 'Pre-Crema'],
+    array['Vitamina E', 'Aceite de Jojoba', 'Pre-Crema'],
     'Gotas iluminadoras de uso diario antes de tu crema BellaSkin 2 en 1 para multiplicar la retenciÃ³n de agua hasta por 24 horas.',
     array[
       'Aporta suavidad inmediata a pieles apagadas por deshidrataciÃ³n.',
@@ -821,7 +821,7 @@ values
     10,
     '/assets/images/prod-kit-ritual.png',
     array['2 en 1 + SÃ©rum + Refill', 'EnvÃ­o Gratis'],
-    'Incluye la Crema Dual 2 en 1, una CÃ¡psula Recargable adicional y el SÃ©rum Vitamina D + ColÃ¡geno. Todo lo que tu piel seca necesita.',
+    'Incluye la Crema Dual 2 en 1, una CÃ¡psula Recargable adicional y el SÃ©rum Vitamina E + Aceite de Jojoba. Todo lo que tu piel seca necesita.',
     array[
       'Hasta 4 meses de cuidado continuo para rostro y pÃ³mulos.',
       'Califica automÃ¡ticamente para envÃ­o gratuito.',
@@ -859,4 +859,261 @@ values
   ('bank', '{"name":"Banco Nacional BellaSkin","holder":"BellaSkin CosmÃ©tica Natural S.R.L.","account":"1000-4589-2210-98"}'::jsonb),
   ('crypto', '{"ratesPerUsd":{"USDT":1.0,"USDC":1.0,"BTC":0.0000105,"ETH":0.00031},"wallets":{"USDT":"TBellaSkinDemoWalletTRC20x98A7F","USDC":"0xBe11aSk1nPolygonUSDC94A2","BTC":"bc1qbellaskindemowallet000btc89k","ETH":"0xBe11aSk1nDemoWalletERC2094A2"}}'::jsonb)
 on conflict (key) do nothing;
+
+
+-- ============================================================================
+-- BellaSkin â€” MigraciÃ³n 004: Endurecimiento de Seguridad y OptimizaciÃ³n RLS
+-- ============================================================================
+
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+revoke all on function public.prevent_role_self_escalation() from public, anon, authenticated;
+revoke all on function public.sync_order_staff_snapshot() from public, anon, authenticated;
+
+create index if not exists idx_orders_coupon_code
+  on public.orders (coupon_code) where coupon_code is not null;
+
+drop policy if exists "coupons_admin_write" on public.coupons;
+create policy "coupons_admin_insert" on public.coupons for insert to authenticated
+  with check (private.is_admin());
+create policy "coupons_admin_update" on public.coupons for update to authenticated
+  using (private.is_admin()) with check (private.is_admin());
+create policy "coupons_admin_delete" on public.coupons for delete to authenticated
+  using (private.is_admin());
+
+drop policy if exists "contact_messages_admin_manage" on public.contact_messages;
+create policy "contact_messages_admin_select" on public.contact_messages for select to authenticated
+  using (private.is_admin());
+create policy "contact_messages_admin_update" on public.contact_messages for update to authenticated
+  using (private.is_admin()) with check (private.is_admin());
+create policy "contact_messages_admin_delete" on public.contact_messages for delete to authenticated
+  using (private.is_admin());
+
+drop policy if exists "store_settings_admin_write" on public.store_settings;
+create policy "store_settings_admin_insert" on public.store_settings for insert to authenticated
+  with check (private.is_admin());
+create policy "store_settings_admin_update" on public.store_settings for update to authenticated
+  using (private.is_admin()) with check (private.is_admin());
+create policy "store_settings_admin_delete" on public.store_settings for delete to authenticated
+  using (private.is_admin());
+
+
+-- ============================================================================
+-- BellaSkin â€” MigraciÃ³n 005: Notificaciones en Tiempo Real (Cliente + Admin)
+-- ============================================================================
+
+create table if not exists public.notifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  audience text not null check (audience in ('cliente', 'admin')),
+  kind text not null default 'info' check (kind in ('order', 'delivery', 'message', 'stock', 'info')),
+  title text not null,
+  body text not null,
+  link text,
+  is_read boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_notifications_user_audience_created
+  on public.notifications (user_id, audience, created_at desc);
+
+grant select, update, delete on public.notifications to authenticated;
+alter table public.notifications enable row level security;
+
+drop policy if exists "notifications_select_own" on public.notifications;
+create policy "notifications_select_own"
+  on public.notifications for select
+  to authenticated
+  using (user_id = (select auth.uid()));
+
+drop policy if exists "notifications_update_own" on public.notifications;
+create policy "notifications_update_own"
+  on public.notifications for update
+  to authenticated
+  using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()));
+
+drop policy if exists "notifications_delete_own" on public.notifications;
+create policy "notifications_delete_own"
+  on public.notifications for delete
+  to authenticated
+  using (user_id = (select auth.uid()));
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'notifications'
+  ) then
+    alter publication supabase_realtime add table public.notifications;
+  end if;
+end $$;
+
+create or replace function public.notify_on_order_created()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.notifications (user_id, audience, kind, title, body, link)
+  values (
+    new.user_id,
+    'cliente',
+    'order',
+    'Pedido ' || new.order_code || ' confirmado',
+    'Recibimos tu pedido por Bs ' || to_char(new.total, 'FM999999990.00') || '. Te avisaremos cada avance.',
+    '/mis-pedidos'
+  );
+
+  insert into public.notifications (user_id, audience, kind, title, body, link)
+  select
+    p.id,
+    'admin',
+    'order',
+    'Nuevo pedido ' || new.order_code,
+    new.customer_name || ' realizÃ³ una compra por Bs ' || to_char(new.total, 'FM999999990.00') || ' (' || new.department || ').',
+    'orders'
+  from public.profiles p
+  where p.role = 'admin';
+
+  return new;
+end;
+$$;
+
+revoke all on function public.notify_on_order_created() from public, anon, authenticated;
+
+drop trigger if exists trg_notify_order_created on public.orders;
+create trigger trg_notify_order_created
+  after insert on public.orders
+  for each row execute function public.notify_on_order_created();
+
+create or replace function public.notify_on_order_updated()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_title text;
+  v_body text;
+begin
+  if new.status is distinct from old.status then
+    if new.status = 'preparando' then
+      v_title := 'Tu pedido ' || new.order_code || ' estÃ¡ en preparaciÃ³n';
+      v_body := 'Estamos alistando tus productos BellaSkin con mucho cuidado.';
+    elsif new.status = 'en_camino' then
+      v_title := 'Â¡Tu pedido ' || new.order_code || ' va en camino!';
+      v_body := coalesce(
+        'Delivery asignado: ' || new.assigned_staff_name || coalesce(' (' || new.assigned_staff_phone || ')', ''),
+        'Tu repartidor saliÃ³ rumbo a ' || new.address || '.'
+      );
+    elsif new.status = 'entregado' then
+      v_title := 'Pedido ' || new.order_code || ' entregado';
+      v_body := 'Â¡Gracias por elegir BellaSkin! Esperamos que disfrutes tus fÃ³rmulas 2 en 1.';
+    elsif new.status = 'cancelado' then
+      v_title := 'Pedido ' || new.order_code || ' cancelado';
+      v_body := 'Tu pedido fue cancelado. ContÃ¡ctanos por WhatsApp si necesitas ayuda.';
+    else
+      v_title := 'ActualizaciÃ³n del pedido ' || new.order_code;
+      v_body := 'El estado de tu pedido cambiÃ³ a ' || new.status || '.';
+    end if;
+
+    insert into public.notifications (user_id, audience, kind, title, body, link)
+    values (new.user_id, 'cliente', 'order', v_title, v_body, '/mis-pedidos');
+  elsif new.assigned_staff_id is distinct from old.assigned_staff_id
+    and new.assigned_staff_name is not null then
+    insert into public.notifications (user_id, audience, kind, title, body, link)
+    values (
+      new.user_id,
+      'cliente',
+      'delivery',
+      'Delivery asignado a ' || new.order_code,
+      new.assigned_staff_name || coalesce(' (' || new.assigned_staff_phone || ')', '') || ' serÃ¡ quien entregue tu pedido.',
+      '/mis-pedidos'
+    );
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke all on function public.notify_on_order_updated() from public, anon, authenticated;
+
+drop trigger if exists trg_notify_order_updated on public.orders;
+create trigger trg_notify_order_updated
+  after update on public.orders
+  for each row execute function public.notify_on_order_updated();
+
+create or replace function public.notify_on_contact_message()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.notifications (user_id, audience, kind, title, body, link)
+  select
+    p.id,
+    'admin',
+    'message',
+    'Nuevo mensaje de ' || new.name,
+    new.subject || ': ' || left(new.message, 90),
+    'marketing'
+  from public.profiles p
+  where p.role = 'admin';
+
+  return new;
+end;
+$$;
+
+revoke all on function public.notify_on_contact_message() from public, anon, authenticated;
+
+drop trigger if exists trg_notify_contact_message on public.contact_messages;
+create trigger trg_notify_contact_message
+  after insert on public.contact_messages
+  for each row execute function public.notify_on_contact_message();
+
+create or replace function public.notify_on_low_stock()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.stock = 0 and old.stock > 0 then
+    insert into public.notifications (user_id, audience, kind, title, body, link)
+    select
+      p.id,
+      'admin',
+      'stock',
+      'Producto agotado',
+      '"' || new.name || '" se quedÃ³ sin stock (0 unidades).',
+      'inventory'
+    from public.profiles p
+    where p.role = 'admin';
+  elsif new.stock <= 5 and old.stock > 5 then
+    insert into public.notifications (user_id, audience, kind, title, body, link)
+    select
+      p.id,
+      'admin',
+      'stock',
+      'Stock bajo en inventario',
+      '"' || new.name || '" solo tiene ' || new.stock || ' unidades disponibles.',
+      'inventory'
+    from public.profiles p
+    where p.role = 'admin';
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke all on function public.notify_on_low_stock() from public, anon, authenticated;
+
+drop trigger if exists trg_notify_low_stock on public.products;
+create trigger trg_notify_low_stock
+  after update on public.products
+  for each row execute function public.notify_on_low_stock();
 

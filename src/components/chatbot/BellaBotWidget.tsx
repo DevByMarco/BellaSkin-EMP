@@ -35,8 +35,10 @@ function classifyReply(query: string): ChatMessage['kind'] {
   }
   if (
     q.includes('ingrediente') ||
-    q.includes('colágeno') ||
-    q.includes('colageno') ||
+    q.includes('jojoba') ||
+    q.includes('karité') ||
+    q.includes('karite') ||
+    q.includes('manteca') ||
     q.includes('coco') ||
     q.includes('vitamina') ||
     q.includes('resequedad') ||
@@ -171,10 +173,11 @@ export function BellaBotWidget() {
                   )}
                   {m.kind === 'ingredients' && (
                     <>
-                      Nuestras fórmulas combaten la <strong>resequedad de la piel</strong> con tres activos clave:
-                      <br />• <strong>Colágeno:</strong> elasticidad e hidratación.
-                      <br />• <strong>Aceite de coco:</strong> suaviza y sella la humedad.
-                      <br />• <strong>Vitamina D:</strong> repara la barrera cutánea.
+                      Nuestras fórmulas combaten la <strong>resequedad de la piel</strong> con cuatro activos clave:
+                      <br />• <strong>Aceite de jojoba:</strong> hidratación equilibrada sin sensación grasa.
+                      <br />• <strong>Aceite de coco:</strong> suaviza asperezas y sella la humedad.
+                      <br />• <strong>Manteca de karité refinada:</strong> nutrición intensa para pómulos y zonas secas.
+                      <br />• <strong>Vitamina E:</strong> antioxidante que protege y repara la barrera cutánea.
                       <br />
                       <span className="text-cocoa">Tip: haz siempre una prueba de parche antes de usar.</span>
                     </>
@@ -217,8 +220,8 @@ export function BellaBotWidget() {
                   {m.kind === 'default' && (
                     <>
                       Puedo ayudarte con dudas sobre nuestra <strong>crema 2 en 1 (cara y pómulos)</strong>,
-                      ingredientes (colágeno, aceite de coco y vitamina D), recargas o métodos de pago
-                      (QR, transferencia y cripto).
+                      ingredientes (aceite de jojoba, aceite de coco, manteca de karité refinada y vitamina E),
+                      recargas o métodos de pago (QR, transferencia y cripto).
                     </>
                   )}
                 </div>

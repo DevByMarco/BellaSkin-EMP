@@ -75,7 +75,7 @@ export const STUDIO_IMAGE_OPTIONS = [
   { value: '/assets/images/prod-duo-estrella.png', label: 'Tarro Dual 2 en 1' },
   { value: '/assets/images/prod-recarga-pod.png', label: 'Cápsula Recargable' },
   { value: '/assets/images/prod-balsamo-pomulos.png', label: 'Bálsamo Pómulos' },
-  { value: '/assets/images/prod-serum-vitd.png', label: 'Sérum Vitamina D' },
+  { value: '/assets/images/prod-serum-vitd.png', label: 'Sérum Vitamina E + Jojoba' },
   { value: '/assets/images/prod-limpiador-coco.png', label: 'Limpiador de Coco' },
   { value: '/assets/images/prod-kit-ritual.png', label: 'Kit Ritual Completo' },
 ];
@@ -99,7 +99,7 @@ export const DEFAULT_PRODUCTS_SEED: Product[] = [
     price: 24.0,
     stock: 25,
     image_url: '/assets/images/prod-duo-estrella.png',
-    tags: ['Colágeno', 'Aceite de Coco', 'Vitamina D', 'Recargable'],
+    tags: ['Aceite de Jojoba', 'Aceite de Coco', 'Manteca de Karité', 'Vitamina E', 'Recargable'],
     short_desc:
       'Nuestro envase dual insignia con dos fórmulas complementarias: hidratación ligera para todo el rostro y nutrición intensa para pómulos.',
     benefits: [
@@ -118,13 +118,13 @@ export const DEFAULT_PRODUCTS_SEED: Product[] = [
     price: 16.5,
     stock: 40,
     image_url: '/assets/images/prod-recarga-pod.png',
-    tags: ['Eco-Pod', 'Colágeno', 'Vitamina D'],
+    tags: ['Eco-Pod', 'Aceite de Jojoba', 'Karité', 'Vitamina E'],
     short_desc:
       'Repuesto interior con las dos fórmulas originales BellaSkin. Conserva tu envase principal y ahorra hasta un 30% en cada compra.',
     benefits: [
       'Reduce el uso de plástico en más de un 75% frente a un tarro convencional.',
       'Encaje hermético en segundos dentro de tu envase BellaSkin 2 en 1.',
-      'Fórmula fresca con aceite de coco virgen, colágeno y vitamina D.',
+      'Fórmula fresca con aceite de jojoba, aceite de coco, manteca de karité refinada y vitamina E.',
     ],
     is_active: true,
   },
@@ -150,13 +150,13 @@ export const DEFAULT_PRODUCTS_SEED: Product[] = [
   {
     id: '11111111-1111-4111-8111-111111111104',
     slug: 'serum-vitamina-d',
-    name: 'Sérum Potenciador Vitamina D + Colágeno',
+    name: 'Sérum Potenciador Vitamina E + Aceite de Jojoba',
     category: 'complementos',
     badge: 'Alta Absorción',
     price: 19.5,
     stock: 14,
     image_url: '/assets/images/prod-serum-vitd.png',
-    tags: ['Vitamina D', 'Colágeno', 'Pre-Crema'],
+    tags: ['Vitamina E', 'Aceite de Jojoba', 'Pre-Crema'],
     short_desc:
       'Gotas iluminadoras de uso diario antes de tu crema BellaSkin 2 en 1 para multiplicar la retención de agua hasta por 24 horas.',
     benefits: [
@@ -196,7 +196,7 @@ export const DEFAULT_PRODUCTS_SEED: Product[] = [
     image_url: '/assets/images/prod-kit-ritual.png',
     tags: ['2 en 1 + Sérum + Refill', 'Envío Gratis'],
     short_desc:
-      'Incluye la Crema Dual 2 en 1, una Cápsula Recargable adicional y el Sérum Vitamina D + Colágeno. Todo lo que tu piel seca necesita.',
+      'Incluye la Crema Dual 2 en 1, una Cápsula Recargable adicional y el Sérum Vitamina E + Aceite de Jojoba. Todo lo que tu piel seca necesita.',
     benefits: [
       'Hasta 4 meses de cuidado continuo para rostro y pómulos.',
       'Califica automáticamente para envío gratuito.',
