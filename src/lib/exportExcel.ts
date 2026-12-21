@@ -104,7 +104,7 @@ export async function exportCatalogExcelXlsx(
   subRow.height = 24;
   const today = new Date().toLocaleDateString('es-ES', { dateStyle: 'long' });
   const subCell = sheet.getCell('A2');
-  subCell.value = `Una crema. Dos cuidados. Cero envases de más.   |   WhatsApp: +${STORE_CONFIG.whatsappNumber}   |   ${STORE_CONFIG.email}   |   Actualizado: ${today}`;
+  subCell.value = `Una crema. Dos cuidados. Cero envases de más.   |   WhatsApp: ${STORE_CONFIG.phoneDisplay}   |   ${STORE_CONFIG.email}   |   Actualizado: ${today}`;
   subCell.font = { name: 'Calibri', size: 10, italic: true, color: { argb: 'FF665449' } };
   subCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFAF4EA' } };
   subCell.alignment = { vertical: 'middle', horizontal: 'center' };

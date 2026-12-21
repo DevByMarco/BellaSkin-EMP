@@ -41,7 +41,7 @@ export function Footer() {
             <h4 className="h6 text-white fw-bold mb-3">Contacto</h4>
             <ul className="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
               <li><i className="bi bi-geo-alt me-2 text-warning" />{STORE_CONFIG.address}</li>
-              <li><i className="bi bi-telephone me-2 text-warning" />+{STORE_CONFIG.whatsappNumber}</li>
+              <li><i className="bi bi-telephone me-2 text-warning" />{STORE_CONFIG.phoneDisplay}</li>
               <li><i className="bi bi-envelope me-2 text-warning" />{STORE_CONFIG.email}</li>
             </ul>
           </div>

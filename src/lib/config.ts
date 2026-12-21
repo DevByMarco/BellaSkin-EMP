@@ -9,9 +9,10 @@ export const STORE_CONFIG = {
     express: { label: 'Envío Express (Hoy 2–4 h)', cost: 6.5 },
     pickup: { label: 'Retiro en tienda BellaSkin', cost: 0 },
   } as Record<ShippingMethod, { label: string; cost: number }>,
-  whatsappNumber: '59170000000',
-  email: 'hola@bellaskin.com',
-  address: 'Av. Principal #123, Zona Central, Santa Cruz',
+  whatsappNumber: '59178063624',
+  phoneDisplay: '+591 78063624',
+  email: 'bellaskin.bolivia@gmail.com',
+  address: 'Av. San Martín, zona Equipetrol, Santa Cruz de la Sierra, Bolivia.',
   schedule: 'Lun a Sáb: 09:00 - 19:00',
   bank: {
     name: 'Banco Nacional BellaSkin',

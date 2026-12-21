@@ -59,7 +59,7 @@ export function ContactPage() {
                 <div className="bella-card p-3 h-100">
                   <i className="bi bi-telephone-fill text-terracotta fs-4 mb-2 d-block" />
                   <h2 className="h6 fw-bold mb-1">Teléfono / WhatsApp</h2>
-                  <p className="small text-cocoa mb-0">+{STORE_CONFIG.whatsappNumber}</p>
+                  <p className="small text-cocoa mb-0">{STORE_CONFIG.phoneDisplay}</p>
                 </div>
               </div>
               <div className="col-sm-6">
@@ -81,7 +81,7 @@ export function ContactPage() {
             <div className="map-wrapper">
               <iframe
                 title="Ubicación de BellaSkin en Google Maps"
-                src="https://www.google.com/maps?q=Santa%20Cruz%20de%20la%20Sierra%2C%20Bolivia&output=embed"
+                src="https://www.google.com/maps?q=Av.%20San%20Mart%C3%ADn%2C%20Equipetrol%2C%20Santa%20Cruz%20de%20la%20Sierra%2C%20Bolivia&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

@@ -855,7 +855,7 @@ where not exists (
 -- 4. ConfiguraciÃ³n de tienda
 insert into public.store_settings (key, value)
 values
-  ('contact', '{"whatsappNumber":"59170000000","email":"hola@bellaskin.com","address":"Av. Principal #123, Zona Central, Santa Cruz","schedule":"Lun a SÃ¡b: 09:00 - 19:00"}'::jsonb),
+  ('contact', '{"whatsappNumber":"59178063624","phoneDisplay":"+591 78063624","email":"bellaskin.bolivia@gmail.com","address":"Av. San MartÃ­n, zona Equipetrol, Santa Cruz de la Sierra, Bolivia.","schedule":"Lun a SÃ¡b: 09:00 - 19:00"}'::jsonb),
   ('bank', '{"name":"Banco Nacional BellaSkin","holder":"BellaSkin CosmÃ©tica Natural S.R.L.","account":"1000-4589-2210-98"}'::jsonb),
   ('crypto', '{"ratesPerUsd":{"USDT":1.0,"USDC":1.0,"BTC":0.0000105,"ETH":0.00031},"wallets":{"USDT":"TBellaSkinDemoWalletTRC20x98A7F","USDC":"0xBe11aSk1nPolygonUSDC94A2","BTC":"bc1qbellaskindemowallet000btc89k","ETH":"0xBe11aSk1nDemoWalletERC2094A2"}}'::jsonb)
 on conflict (key) do nothing;

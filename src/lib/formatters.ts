@@ -281,7 +281,7 @@ export function buildCatalogHtmlBody(
         </div>
       </div>
       <div class="text-sm-end small text-cocoa">
-        <div><strong>WhatsApp:</strong> +${STORE_CONFIG.whatsappNumber}</div>
+        <div><strong>WhatsApp:</strong> ${STORE_CONFIG.phoneDisplay}</div>
         <div><strong>Correo:</strong> ${STORE_CONFIG.email}</div>
         <div>Actualizado: ${escapeHtml(today)}</div>
       </div>
